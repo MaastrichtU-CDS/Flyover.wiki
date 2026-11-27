@@ -1,0 +1,3714 @@
+{
+ "schema": "flyover-performance/1",
+ "created": "2026-11-27T12:22:57Z",
+ "harness": "1.0.0",
+ "workflow": "rdf",
+ "profile": {
+  "name": "full",
+  "variables": [
+   "biological_sex",
+   "age_at_initial_diagnosis",
+   "educational_level",
+   "comorb_mi",
+   "tumour_topography_or_location_icd_10",
+   "clinical_t_stage",
+   "eortc_qlq_aya_q1",
+   "time_prom_recording",
+   "bespoke_q2_cancer_spread",
+   "chemotherapy",
+   "gender",
+   "comorb_dm",
+   "clinical_n_stage",
+   "radiotherapy"
+  ],
+  "rows": 40,
+  "tables": 3,
+  "repetitions": 4,
+  "scenarios": [
+   "repeated-intake/annotate-new",
+   "repeated-intake/annotate-all"
+  ],
+  "settings": {}
+ },
+ "workload": {
+  "schema_version": "2.0.1",
+  "variables": [
+   "identifier",
+   "biological_sex",
+   "age_at_initial_diagnosis",
+   "educational_level",
+   "comorb_mi",
+   "tumour_topography_or_location_icd_10",
+   "clinical_t_stage",
+   "eortc_qlq_aya_q1",
+   "time_prom_recording",
+   "bespoke_q2_cancer_spread",
+   "chemotherapy",
+   "gender",
+   "comorb_dm",
+   "clinical_n_stage",
+   "radiotherapy"
+  ],
+  "tables": [
+   "patients",
+   "followup_2",
+   "followup_3"
+  ],
+  "rows_per_table": 40,
+  "columns_per_table": 15,
+  "seed": 1,
+  "sha256": "2e38157204f130f8982e7659d7eeffc8b9a15e42df299344ef5e1d2b29924a39"
+ },
+ "threshold": 0.2,
+ "environment": {
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "cpus": 4,
+  "memory_gb": 15.6,
+  "kernel": "7.0.0-1020-azure",
+  "python": "3.13.18",
+  "docker": "29.4.2",
+  "github_run_id": "45994295819",
+  "github_sha": "a2fd4f35d57306ba96483501fb1757686a680381",
+  "github_ref": "refs/heads/main",
+  "github_event_name": "push",
+  "runner_os": "Linux",
+  "runner_arch": "X64",
+  "imageos": "ubuntu26",
+  "imageversion": "20261116.202.1"
+ },
+ "sides": {
+  "baseline": {
+   "spec": "release:v3.5.1",
+   "app_image": "ghcr.io/maastrichtu-cds/flyover-app:3.5.1",
+   "store_image": "ghcr.io/maastrichtu-cds/flyover-graphdb:3.5.1",
+   "store_kind": "graphdb",
+   "environment": {},
+   "store_environment": {},
+   "queries": null,
+   "app_image_id": "sha256:77d8798f2ccf6bf743e45089638cf64d5a22b0a9bcf75f8aa93a1f4b8bd08099",
+   "store_image_id": "sha256:a57e73b8cb8c0d08220b9930739e69bc9353209c0731447505218e8c4e0e37fc"
+  },
+  "candidate": {
+   "spec": "tree:.",
+   "app_image": "flyover-bench-app:candidate",
+   "store_image": "flyover-bench-store:candidate",
+   "store_kind": "graphdb",
+   "environment": {},
+   "store_environment": {},
+   "queries": null,
+   "app_image_id": "sha256:b654cd4964b5dcf183a3642cc1a46805668c17402b545455e75a782032e3fa75",
+   "store_image_id": "sha256:761c9adda20f562a55efd0b32794640c6505ca2b56bf56ed03c703c42b7f5e8d"
+  }
+ },
+ "repetitions": [
+  {
+   "repetition": 1,
+   "scenario": "repeated-intake/annotate-new",
+   "order": [
+    "baseline",
+    "candidate"
+   ],
+   "baseline": {
+    "scenario": "repeated-intake/annotate-new",
+    "metrics": {
+     "conversion_s": 4.8539,
+     "annotation_s": 29.6581,
+     "queries_s": 3.4389,
+     "app_peak_memory_mb": 133.5
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.8093,
+       "annotation_s": 3.2952,
+       "map_s": 0.0812,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.54,
+       "annotation_s": 7.9813,
+       "map_s": 0.063,
+       "link_wait_s": 5.0691
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 2.5046,
+       "annotation_s": 18.3816,
+       "map_s": 0.0533,
+       "link_wait_s": 5.0595
+      }
+     ],
+     "growth": {
+      "conversion": 3.09,
+      "annotation": 5.58
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 0.8648,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 1.7607,
+      "single_column__age_at_initial_diagnosis.rq": 0.0279,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.0945,
+      "single_column__biological_sex.rq": 0.0365,
+      "single_column__chemotherapy.rq": 0.1094,
+      "single_column__clinical_n_stage.rq": 0.0457,
+      "single_column__clinical_t_stage.rq": 0.0529,
+      "single_column__comorb_dm.rq": 0.0732,
+      "single_column__comorb_mi.rq": 0.1057,
+      "single_column__educational_level.rq": 0.0617,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0411,
+      "single_column__gender.rq": 0.0414,
+      "single_column__radiotherapy.rq": 0.1054,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.018
+     },
+     "app_cpu_s": 1.698,
+     "store_cpu_s": 48.719,
+     "store_memory_mb": 2663.8,
+     "statements": 19179
+    },
+    "invariants": {
+     "statements": 19179
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.8093,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0812,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 3.2952,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.54,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0691,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.063,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 7.9813,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 2.5046,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.0595,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0533,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 18.3816,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 0.8648,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 1.7607,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0279,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.0945,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.0365,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.1094,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0457,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0529,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.0732,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.1057,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.0617,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0411,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.0414,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.1054,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.018,
+      "status": 200
+     }
+    ]
+   },
+   "candidate": {
+    "scenario": "repeated-intake/annotate-new",
+    "metrics": {
+     "conversion_s": 4.9705,
+     "annotation_s": 30.6355,
+     "queries_s": 3.4586,
+     "app_peak_memory_mb": 133.6
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.7293,
+       "annotation_s": 3.1027,
+       "map_s": 0.0704,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.6113,
+       "annotation_s": 8.3812,
+       "map_s": 0.0546,
+       "link_wait_s": 5.0871
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 2.6299,
+       "annotation_s": 19.1516,
+       "map_s": 0.0553,
+       "link_wait_s": 5.0674
+      }
+     ],
+     "growth": {
+      "conversion": 3.61,
+      "annotation": 6.17
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 0.8006,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 1.8613,
+      "single_column__age_at_initial_diagnosis.rq": 0.0303,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.08,
+      "single_column__biological_sex.rq": 0.0469,
+      "single_column__chemotherapy.rq": 0.1071,
+      "single_column__clinical_n_stage.rq": 0.0484,
+      "single_column__clinical_t_stage.rq": 0.0526,
+      "single_column__comorb_dm.rq": 0.0605,
+      "single_column__comorb_mi.rq": 0.11,
+      "single_column__educational_level.rq": 0.0595,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0367,
+      "single_column__gender.rq": 0.0404,
+      "single_column__radiotherapy.rq": 0.1048,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.0195
+     },
+     "app_cpu_s": 1.644,
+     "store_cpu_s": 47.04,
+     "store_memory_mb": 2651.2,
+     "statements": 19179
+    },
+    "invariants": {
+     "statements": 19179
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.7293,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0704,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 3.1027,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.6113,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0871,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0546,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 8.3812,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 2.6299,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.0674,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0553,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 19.1516,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 0.8006,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 1.8613,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0303,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.08,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.0469,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.1071,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0484,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0526,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.0605,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.11,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.0595,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0367,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.0404,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.1048,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.0195,
+      "status": 200
+     }
+    ]
+   }
+  },
+  {
+   "repetition": 1,
+   "scenario": "repeated-intake/annotate-all",
+   "order": [
+    "baseline",
+    "candidate"
+   ],
+   "baseline": {
+    "scenario": "repeated-intake/annotate-all",
+    "metrics": {
+     "conversion_s": 5.9764,
+     "annotation_s": 108.2782,
+     "queries_s": 5.5351,
+     "app_peak_memory_mb": 133.4
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.7056,
+       "annotation_s": 2.3421,
+       "map_s": 0.0586,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.4947,
+       "annotation_s": 17.4161,
+       "map_s": 0.0543,
+       "link_wait_s": 5.0613
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 3.7761,
+       "annotation_s": 88.52,
+       "map_s": 0.0556,
+       "link_wait_s": 5.0526
+      }
+     ],
+     "growth": {
+      "conversion": 5.35,
+      "annotation": 37.8
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 1.0817,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 3.1437,
+      "single_column__age_at_initial_diagnosis.rq": 0.0287,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.1455,
+      "single_column__biological_sex.rq": 0.0568,
+      "single_column__chemotherapy.rq": 0.1918,
+      "single_column__clinical_n_stage.rq": 0.0765,
+      "single_column__clinical_t_stage.rq": 0.0811,
+      "single_column__comorb_dm.rq": 0.1086,
+      "single_column__comorb_mi.rq": 0.175,
+      "single_column__educational_level.rq": 0.0924,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0639,
+      "single_column__gender.rq": 0.0733,
+      "single_column__radiotherapy.rq": 0.1925,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.0236
+     },
+     "app_cpu_s": 2.735,
+     "store_cpu_s": 129.611,
+     "store_memory_mb": 2719.8,
+     "statements": 21402
+    },
+    "invariants": {
+     "statements": 21402
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.7056,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0586,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 2.3421,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.4947,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0613,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0543,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 17.4161,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 30 variables across 2 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 3.7761,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.0526,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0556,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 88.52,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 45 variables across 3 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 1.0817,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 3.1437,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0287,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.1455,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.0568,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.1918,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0765,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0811,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.1086,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.175,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.0924,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0639,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.0733,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.1925,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.0236,
+      "status": 200
+     }
+    ]
+   },
+   "candidate": {
+    "scenario": "repeated-intake/annotate-all",
+    "metrics": {
+     "conversion_s": 6.4263,
+     "annotation_s": 117.3992,
+     "queries_s": 5.045,
+     "app_peak_memory_mb": 133.5
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.767,
+       "annotation_s": 2.8338,
+       "map_s": 0.0718,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.6622,
+       "annotation_s": 19.9862,
+       "map_s": 0.0654,
+       "link_wait_s": 5.0976
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 3.9971,
+       "annotation_s": 94.5792,
+       "map_s": 0.0594,
+       "link_wait_s": 5.068
+      }
+     ],
+     "growth": {
+      "conversion": 5.21,
+      "annotation": 33.38
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 0.9992,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 2.8289,
+      "single_column__age_at_initial_diagnosis.rq": 0.0237,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.1274,
+      "single_column__biological_sex.rq": 0.051,
+      "single_column__chemotherapy.rq": 0.1894,
+      "single_column__clinical_n_stage.rq": 0.0748,
+      "single_column__clinical_t_stage.rq": 0.0739,
+      "single_column__comorb_dm.rq": 0.097,
+      "single_column__comorb_mi.rq": 0.1727,
+      "single_column__educational_level.rq": 0.0886,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0595,
+      "single_column__gender.rq": 0.0655,
+      "single_column__radiotherapy.rq": 0.1726,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.0208
+     },
+     "app_cpu_s": 2.901,
+     "store_cpu_s": 134.083,
+     "store_memory_mb": 2690.3,
+     "statements": 21402
+    },
+    "invariants": {
+     "statements": 21402
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.767,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0718,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 2.8338,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.6622,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0976,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0654,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 19.9862,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 30 variables across 2 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 3.9971,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.068,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0594,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 94.5792,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 45 variables across 3 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 0.9992,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 2.8289,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0237,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.1274,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.051,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.1894,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0748,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0739,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.097,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.1727,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.0886,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0595,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.0655,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.1726,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.0208,
+      "status": 200
+     }
+    ]
+   }
+  },
+  {
+   "repetition": 2,
+   "scenario": "repeated-intake/annotate-new",
+   "order": [
+    "candidate",
+    "baseline"
+   ],
+   "candidate": {
+    "scenario": "repeated-intake/annotate-new",
+    "metrics": {
+     "conversion_s": 4.9841,
+     "annotation_s": 29.2287,
+     "queries_s": 3.3564,
+     "app_peak_memory_mb": 134.3
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.7115,
+       "annotation_s": 2.2905,
+       "map_s": 0.063,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.5729,
+       "annotation_s": 7.839,
+       "map_s": 0.0548,
+       "link_wait_s": 5.0574
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 2.6997,
+       "annotation_s": 19.0992,
+       "map_s": 0.054,
+       "link_wait_s": 5.0603
+      }
+     ],
+     "growth": {
+      "conversion": 3.79,
+      "annotation": 8.34
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 0.7637,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 1.7807,
+      "single_column__age_at_initial_diagnosis.rq": 0.0235,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.0786,
+      "single_column__biological_sex.rq": 0.0376,
+      "single_column__chemotherapy.rq": 0.1138,
+      "single_column__clinical_n_stage.rq": 0.0459,
+      "single_column__clinical_t_stage.rq": 0.0472,
+      "single_column__comorb_dm.rq": 0.066,
+      "single_column__comorb_mi.rq": 0.1087,
+      "single_column__educational_level.rq": 0.0624,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0441,
+      "single_column__gender.rq": 0.0451,
+      "single_column__radiotherapy.rq": 0.116,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.0231
+     },
+     "app_cpu_s": 1.54,
+     "store_cpu_s": 38.361,
+     "store_memory_mb": 2704.7,
+     "statements": 19179
+    },
+    "invariants": {
+     "statements": 19179
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.7115,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.063,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 2.2905,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.5729,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0574,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0548,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 7.839,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 2.6997,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.0603,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.054,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 19.0992,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 0.7637,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 1.7807,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0235,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.0786,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.0376,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.1138,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0459,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0472,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.066,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.1087,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.0624,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0441,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.0451,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.116,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.0231,
+      "status": 200
+     }
+    ]
+   },
+   "baseline": {
+    "scenario": "repeated-intake/annotate-new",
+    "metrics": {
+     "conversion_s": 4.6702,
+     "annotation_s": 27.7367,
+     "queries_s": 3.2554,
+     "app_peak_memory_mb": 133.2
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.717,
+       "annotation_s": 2.2049,
+       "map_s": 0.0628,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.492,
+       "annotation_s": 7.6026,
+       "map_s": 0.0544,
+       "link_wait_s": 5.0583
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 2.4612,
+       "annotation_s": 17.9292,
+       "map_s": 0.051,
+       "link_wait_s": 5.0558
+      }
+     ],
+     "growth": {
+      "conversion": 3.43,
+      "annotation": 8.13
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 0.732,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 1.7611,
+      "single_column__age_at_initial_diagnosis.rq": 0.0309,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.077,
+      "single_column__biological_sex.rq": 0.0342,
+      "single_column__chemotherapy.rq": 0.1078,
+      "single_column__clinical_n_stage.rq": 0.0427,
+      "single_column__clinical_t_stage.rq": 0.0469,
+      "single_column__comorb_dm.rq": 0.0583,
+      "single_column__comorb_mi.rq": 0.1058,
+      "single_column__educational_level.rq": 0.0535,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0384,
+      "single_column__gender.rq": 0.042,
+      "single_column__radiotherapy.rq": 0.1073,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.0175
+     },
+     "app_cpu_s": 1.517,
+     "store_cpu_s": 38.71,
+     "store_memory_mb": 2733.5,
+     "statements": 19179
+    },
+    "invariants": {
+     "statements": 19179
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.717,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0628,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 2.2049,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.492,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0583,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0544,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 7.6026,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 2.4612,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.0558,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.051,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 17.9292,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 0.732,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 1.7611,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0309,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.077,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.0342,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.1078,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0427,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0469,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.0583,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.1058,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.0535,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0384,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.042,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.1073,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.0175,
+      "status": 200
+     }
+    ]
+   }
+  },
+  {
+   "repetition": 2,
+   "scenario": "repeated-intake/annotate-all",
+   "order": [
+    "candidate",
+    "baseline"
+   ],
+   "candidate": {
+    "scenario": "repeated-intake/annotate-all",
+    "metrics": {
+     "conversion_s": 6.4985,
+     "annotation_s": 125.1683,
+     "queries_s": 5.3793,
+     "app_peak_memory_mb": 132.8
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.7915,
+       "annotation_s": 2.6334,
+       "map_s": 0.0629,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.6044,
+       "annotation_s": 21.1416,
+       "map_s": 0.0562,
+       "link_wait_s": 5.0949
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 4.1026,
+       "annotation_s": 101.3933,
+       "map_s": 0.0559,
+       "link_wait_s": 5.119
+      }
+     ],
+     "growth": {
+      "conversion": 5.18,
+      "annotation": 38.5
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 1.1113,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 3.0138,
+      "single_column__age_at_initial_diagnosis.rq": 0.0285,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.1301,
+      "single_column__biological_sex.rq": 0.0567,
+      "single_column__chemotherapy.rq": 0.1837,
+      "single_column__clinical_n_stage.rq": 0.076,
+      "single_column__clinical_t_stage.rq": 0.0888,
+      "single_column__comorb_dm.rq": 0.1066,
+      "single_column__comorb_mi.rq": 0.1773,
+      "single_column__educational_level.rq": 0.0887,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0611,
+      "single_column__gender.rq": 0.0629,
+      "single_column__radiotherapy.rq": 0.1713,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.0225
+     },
+     "app_cpu_s": 3.862,
+     "store_cpu_s": 139.571,
+     "store_memory_mb": 2720.0,
+     "statements": 21402
+    },
+    "invariants": {
+     "statements": 21402
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.7915,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0629,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 2.6334,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.6044,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0949,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0562,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 21.1416,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 30 variables across 2 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 4.1026,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.119,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0559,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 101.3933,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 45 variables across 3 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 1.1113,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 3.0138,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0285,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.1301,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.0567,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.1837,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.076,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0888,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.1066,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.1773,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.0887,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0611,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.0629,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.1713,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.0225,
+      "status": 200
+     }
+    ]
+   },
+   "baseline": {
+    "scenario": "repeated-intake/annotate-all",
+    "metrics": {
+     "conversion_s": 6.3086,
+     "annotation_s": 110.3903,
+     "queries_s": 5.0435,
+     "app_peak_memory_mb": 133.8
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.7338,
+       "annotation_s": 2.4546,
+       "map_s": 0.0619,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.6225,
+       "annotation_s": 18.3024,
+       "map_s": 0.0644,
+       "link_wait_s": 5.0818
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 3.9523,
+       "annotation_s": 89.6333,
+       "map_s": 0.0635,
+       "link_wait_s": 5.1047
+      }
+     ],
+     "growth": {
+      "conversion": 5.39,
+      "annotation": 36.52
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 0.9648,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 2.8962,
+      "single_column__age_at_initial_diagnosis.rq": 0.022,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.1258,
+      "single_column__biological_sex.rq": 0.0517,
+      "single_column__chemotherapy.rq": 0.1935,
+      "single_column__clinical_n_stage.rq": 0.0674,
+      "single_column__clinical_t_stage.rq": 0.0749,
+      "single_column__comorb_dm.rq": 0.0922,
+      "single_column__comorb_mi.rq": 0.1664,
+      "single_column__educational_level.rq": 0.0849,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0528,
+      "single_column__gender.rq": 0.0633,
+      "single_column__radiotherapy.rq": 0.1659,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.0217
+     },
+     "app_cpu_s": 3.441,
+     "store_cpu_s": 129.749,
+     "store_memory_mb": 2748.7,
+     "statements": 21402
+    },
+    "invariants": {
+     "statements": 21402
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.7338,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0619,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 2.4546,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.6225,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0818,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0644,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 18.3024,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 30 variables across 2 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 3.9523,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.1047,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0635,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 89.6333,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 45 variables across 3 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 0.9648,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 2.8962,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.022,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.1258,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.0517,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.1935,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0674,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0749,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.0922,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.1664,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.0849,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0528,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.0633,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.1659,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.0217,
+      "status": 200
+     }
+    ]
+   }
+  },
+  {
+   "repetition": 3,
+   "scenario": "repeated-intake/annotate-new",
+   "order": [
+    "baseline",
+    "candidate"
+   ],
+   "baseline": {
+    "scenario": "repeated-intake/annotate-new",
+    "metrics": {
+     "conversion_s": 4.5935,
+     "annotation_s": 27.6599,
+     "queries_s": 3.1913,
+     "app_peak_memory_mb": 132.9
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.7198,
+       "annotation_s": 2.1512,
+       "map_s": 0.0664,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.4711,
+       "annotation_s": 7.2232,
+       "map_s": 0.0495,
+       "link_wait_s": 5.0515
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 2.4026,
+       "annotation_s": 18.2855,
+       "map_s": 0.0515,
+       "link_wait_s": 5.0882
+      }
+     ],
+     "growth": {
+      "conversion": 3.34,
+      "annotation": 8.5
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 0.736,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 1.7493,
+      "single_column__age_at_initial_diagnosis.rq": 0.0183,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.0745,
+      "single_column__biological_sex.rq": 0.0349,
+      "single_column__chemotherapy.rq": 0.0981,
+      "single_column__clinical_n_stage.rq": 0.0416,
+      "single_column__clinical_t_stage.rq": 0.0439,
+      "single_column__comorb_dm.rq": 0.0578,
+      "single_column__comorb_mi.rq": 0.0972,
+      "single_column__educational_level.rq": 0.0509,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0344,
+      "single_column__gender.rq": 0.0394,
+      "single_column__radiotherapy.rq": 0.1,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.015
+     },
+     "app_cpu_s": 1.503,
+     "store_cpu_s": 35.969,
+     "store_memory_mb": 2761.9,
+     "statements": 19179
+    },
+    "invariants": {
+     "statements": 19179
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.7198,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0664,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 2.1512,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.4711,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0515,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0495,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 7.2232,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 2.4026,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.0882,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0515,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 18.2855,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 0.736,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 1.7493,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0183,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.0745,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.0349,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.0981,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0416,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0439,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.0578,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.0972,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.0509,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0344,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.0394,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.1,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.015,
+      "status": 200
+     }
+    ]
+   },
+   "candidate": {
+    "scenario": "repeated-intake/annotate-new",
+    "metrics": {
+     "conversion_s": 4.9445,
+     "annotation_s": 28.8662,
+     "queries_s": 3.066,
+     "app_peak_memory_mb": 133.8
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.7065,
+       "annotation_s": 2.2706,
+       "map_s": 0.0603,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.5995,
+       "annotation_s": 7.7872,
+       "map_s": 0.0515,
+       "link_wait_s": 5.0589
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 2.6385,
+       "annotation_s": 18.8084,
+       "map_s": 0.0512,
+       "link_wait_s": 5.0529
+      }
+     ],
+     "growth": {
+      "conversion": 3.73,
+      "annotation": 8.28
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 0.7134,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 1.6602,
+      "single_column__age_at_initial_diagnosis.rq": 0.0196,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.0751,
+      "single_column__biological_sex.rq": 0.0329,
+      "single_column__chemotherapy.rq": 0.0978,
+      "single_column__clinical_n_stage.rq": 0.0392,
+      "single_column__clinical_t_stage.rq": 0.0425,
+      "single_column__comorb_dm.rq": 0.0546,
+      "single_column__comorb_mi.rq": 0.0925,
+      "single_column__educational_level.rq": 0.0519,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0343,
+      "single_column__gender.rq": 0.0378,
+      "single_column__radiotherapy.rq": 0.0995,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.0147
+     },
+     "app_cpu_s": 1.434,
+     "store_cpu_s": 37.632,
+     "store_memory_mb": 2720.6,
+     "statements": 19179
+    },
+    "invariants": {
+     "statements": 19179
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.7065,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0603,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 2.2706,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.5995,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0589,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0515,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 7.7872,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 2.6385,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.0529,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0512,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 18.8084,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 0.7134,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 1.6602,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0196,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.0751,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.0329,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.0978,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0392,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0425,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.0546,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.0925,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.0519,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0343,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.0378,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.0995,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.0147,
+      "status": 200
+     }
+    ]
+   }
+  },
+  {
+   "repetition": 3,
+   "scenario": "repeated-intake/annotate-all",
+   "order": [
+    "baseline",
+    "candidate"
+   ],
+   "baseline": {
+    "scenario": "repeated-intake/annotate-all",
+    "metrics": {
+     "conversion_s": 5.8106,
+     "annotation_s": 108.5048,
+     "queries_s": 5.2417,
+     "app_peak_memory_mb": 133.3
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.6996,
+       "annotation_s": 2.1282,
+       "map_s": 0.0577,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.4785,
+       "annotation_s": 16.6993,
+       "map_s": 0.0517,
+       "link_wait_s": 5.0525
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 3.6325,
+       "annotation_s": 89.6773,
+       "map_s": 0.0534,
+       "link_wait_s": 5.0559
+      }
+     ],
+     "growth": {
+      "conversion": 5.19,
+      "annotation": 42.14
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 1.1359,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 2.9143,
+      "single_column__age_at_initial_diagnosis.rq": 0.0213,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.1284,
+      "single_column__biological_sex.rq": 0.0499,
+      "single_column__chemotherapy.rq": 0.1799,
+      "single_column__clinical_n_stage.rq": 0.0706,
+      "single_column__clinical_t_stage.rq": 0.0741,
+      "single_column__comorb_dm.rq": 0.093,
+      "single_column__comorb_mi.rq": 0.1683,
+      "single_column__educational_level.rq": 0.0854,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0533,
+      "single_column__gender.rq": 0.0607,
+      "single_column__radiotherapy.rq": 0.1869,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.0197
+     },
+     "app_cpu_s": 2.668,
+     "store_cpu_s": 128.396,
+     "store_memory_mb": 2771.7,
+     "statements": 21402
+    },
+    "invariants": {
+     "statements": 21402
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.6996,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0577,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 2.1282,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.4785,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0525,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0517,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 16.6993,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 30 variables across 2 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 3.6325,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.0559,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0534,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 89.6773,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 45 variables across 3 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 1.1359,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 2.9143,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0213,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.1284,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.0499,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.1799,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0706,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0741,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.093,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.1683,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.0854,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0533,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.0607,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.1869,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.0197,
+      "status": 200
+     }
+    ]
+   },
+   "candidate": {
+    "scenario": "repeated-intake/annotate-all",
+    "metrics": {
+     "conversion_s": 6.4137,
+     "annotation_s": 121.8604,
+     "queries_s": 5.0357,
+     "app_peak_memory_mb": 133.8
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.7377,
+       "annotation_s": 2.1519,
+       "map_s": 0.0604,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.5893,
+       "annotation_s": 20.3562,
+       "map_s": 0.0545,
+       "link_wait_s": 5.0535
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 4.0867,
+       "annotation_s": 99.3523,
+       "map_s": 0.0559,
+       "link_wait_s": 5.0543
+      }
+     ],
+     "growth": {
+      "conversion": 5.54,
+      "annotation": 46.17
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 0.9894,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 2.882,
+      "single_column__age_at_initial_diagnosis.rq": 0.0223,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.1205,
+      "single_column__biological_sex.rq": 0.058,
+      "single_column__chemotherapy.rq": 0.179,
+      "single_column__clinical_n_stage.rq": 0.0689,
+      "single_column__clinical_t_stage.rq": 0.0707,
+      "single_column__comorb_dm.rq": 0.0938,
+      "single_column__comorb_mi.rq": 0.1653,
+      "single_column__educational_level.rq": 0.0854,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0547,
+      "single_column__gender.rq": 0.0611,
+      "single_column__radiotherapy.rq": 0.1627,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.0219
+     },
+     "app_cpu_s": 2.489,
+     "store_cpu_s": 139.58,
+     "store_memory_mb": 2724.2,
+     "statements": 21402
+    },
+    "invariants": {
+     "statements": 21402
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.7377,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0604,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 2.1519,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.5893,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0535,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0545,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 20.3562,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 30 variables across 2 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 4.0867,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.0543,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0559,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 99.3523,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 45 variables across 3 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 0.9894,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 2.882,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0223,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.1205,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.058,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.179,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0689,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0707,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.0938,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.1653,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.0854,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0547,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.0611,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.1627,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.0219,
+      "status": 200
+     }
+    ]
+   }
+  },
+  {
+   "repetition": 4,
+   "scenario": "repeated-intake/annotate-new",
+   "order": [
+    "candidate",
+    "baseline"
+   ],
+   "candidate": {
+    "scenario": "repeated-intake/annotate-new",
+    "metrics": {
+     "conversion_s": 5.0841,
+     "annotation_s": 29.6829,
+     "queries_s": 3.0773,
+     "app_peak_memory_mb": 134.0
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.7627,
+       "annotation_s": 2.2166,
+       "map_s": 0.0602,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.599,
+       "annotation_s": 8.2088,
+       "map_s": 0.0528,
+       "link_wait_s": 5.0532
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 2.7224,
+       "annotation_s": 19.2575,
+       "map_s": 0.052,
+       "link_wait_s": 5.0515
+      }
+     ],
+     "growth": {
+      "conversion": 3.57,
+      "annotation": 8.69
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 0.7146,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 1.665,
+      "single_column__age_at_initial_diagnosis.rq": 0.0175,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.0774,
+      "single_column__biological_sex.rq": 0.0316,
+      "single_column__chemotherapy.rq": 0.101,
+      "single_column__clinical_n_stage.rq": 0.0418,
+      "single_column__clinical_t_stage.rq": 0.0419,
+      "single_column__comorb_dm.rq": 0.0543,
+      "single_column__comorb_mi.rq": 0.1036,
+      "single_column__educational_level.rq": 0.0507,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0342,
+      "single_column__gender.rq": 0.0387,
+      "single_column__radiotherapy.rq": 0.0906,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.0144
+     },
+     "app_cpu_s": 1.49,
+     "store_cpu_s": 38.477,
+     "store_memory_mb": 2737.4,
+     "statements": 19179
+    },
+    "invariants": {
+     "statements": 19179
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.7627,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0602,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 2.2166,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.599,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0532,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0528,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 8.2088,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 2.7224,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.0515,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.052,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 19.2575,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 0.7146,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 1.665,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0175,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.0774,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.0316,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.101,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0418,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0419,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.0543,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.1036,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.0507,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0342,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.0387,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.0906,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.0144,
+      "status": 200
+     }
+    ]
+   },
+   "baseline": {
+    "scenario": "repeated-intake/annotate-new",
+    "metrics": {
+     "conversion_s": 4.7302,
+     "annotation_s": 27.5039,
+     "queries_s": 3.3746,
+     "app_peak_memory_mb": 133.1
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.7458,
+       "annotation_s": 2.0481,
+       "map_s": 0.0619,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.4894,
+       "annotation_s": 7.3502,
+       "map_s": 0.0503,
+       "link_wait_s": 5.054
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 2.495,
+       "annotation_s": 18.1056,
+       "map_s": 0.053,
+       "link_wait_s": 5.0531
+      }
+     ],
+     "growth": {
+      "conversion": 3.35,
+      "annotation": 8.84
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 0.7591,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 1.8561,
+      "single_column__age_at_initial_diagnosis.rq": 0.0182,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.0781,
+      "single_column__biological_sex.rq": 0.0346,
+      "single_column__chemotherapy.rq": 0.102,
+      "single_column__clinical_n_stage.rq": 0.0424,
+      "single_column__clinical_t_stage.rq": 0.0446,
+      "single_column__comorb_dm.rq": 0.0734,
+      "single_column__comorb_mi.rq": 0.1082,
+      "single_column__educational_level.rq": 0.054,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0374,
+      "single_column__gender.rq": 0.043,
+      "single_column__radiotherapy.rq": 0.1043,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.0192
+     },
+     "app_cpu_s": 1.466,
+     "store_cpu_s": 37.086,
+     "store_memory_mb": 2773.6,
+     "statements": 19179
+    },
+    "invariants": {
+     "statements": 19179
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.7458,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0619,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 2.0481,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.4894,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.054,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0503,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 7.3502,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 2.495,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.0531,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.053,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 18.1056,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 0.7591,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 1.8561,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0182,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.0781,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.0346,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.102,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0424,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0446,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.0734,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.1082,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.054,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0374,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.043,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.1043,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.0192,
+      "status": 200
+     }
+    ]
+   }
+  },
+  {
+   "repetition": 4,
+   "scenario": "repeated-intake/annotate-all",
+   "order": [
+    "candidate",
+    "baseline"
+   ],
+   "candidate": {
+    "scenario": "repeated-intake/annotate-all",
+    "metrics": {
+     "conversion_s": 6.4452,
+     "annotation_s": 120.1167,
+     "queries_s": 5.0442,
+     "app_peak_memory_mb": 134.1
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.7155,
+       "annotation_s": 2.2646,
+       "map_s": 0.0568,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.6218,
+       "annotation_s": 18.9954,
+       "map_s": 0.0557,
+       "link_wait_s": 5.0504
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 4.1079,
+       "annotation_s": 98.8567,
+       "map_s": 0.0534,
+       "link_wait_s": 5.0491
+      }
+     ],
+     "growth": {
+      "conversion": 5.74,
+      "annotation": 43.65
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 0.9945,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 2.8303,
+      "single_column__age_at_initial_diagnosis.rq": 0.0449,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.1526,
+      "single_column__biological_sex.rq": 0.0496,
+      "single_column__chemotherapy.rq": 0.1736,
+      "single_column__clinical_n_stage.rq": 0.0666,
+      "single_column__clinical_t_stage.rq": 0.0675,
+      "single_column__comorb_dm.rq": 0.098,
+      "single_column__comorb_mi.rq": 0.1766,
+      "single_column__educational_level.rq": 0.085,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0566,
+      "single_column__gender.rq": 0.062,
+      "single_column__radiotherapy.rq": 0.167,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.0194
+     },
+     "app_cpu_s": 2.434,
+     "store_cpu_s": 135.235,
+     "store_memory_mb": 2750.4,
+     "statements": 21402
+    },
+    "invariants": {
+     "statements": 21402
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.7155,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0568,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 2.2646,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.6218,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0504,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0557,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 18.9954,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 30 variables across 2 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 4.1079,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.0491,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0534,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 98.8567,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 45 variables across 3 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 0.9945,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 2.8303,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0449,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.1526,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.0496,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.1736,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0666,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0675,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.098,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.1766,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.085,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0566,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.062,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.167,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.0194,
+      "status": 200
+     }
+    ]
+   },
+   "baseline": {
+    "scenario": "repeated-intake/annotate-all",
+    "metrics": {
+     "conversion_s": 6.0474,
+     "annotation_s": 110.7122,
+     "queries_s": 5.2963,
+     "app_peak_memory_mb": 133.6
+    },
+    "reported": {
+     "intakes": [
+      {
+       "table": "patients",
+       "conversion_s": 0.709,
+       "annotation_s": 2.0628,
+       "map_s": 0.0582,
+       "link_wait_s": null
+      },
+      {
+       "table": "followup_2",
+       "conversion_s": 1.5348,
+       "annotation_s": 17.3151,
+       "map_s": 0.0578,
+       "link_wait_s": 5.0511
+      },
+      {
+       "table": "followup_3",
+       "conversion_s": 3.8036,
+       "annotation_s": 91.3343,
+       "map_s": 0.058,
+       "link_wait_s": 5.0555
+      }
+     ],
+     "growth": {
+      "conversion": 5.36,
+      "annotation": 44.28
+     },
+     "queries": {
+      "multi_column__biological_sex__age_at_initial_diagnosis.rq": 1.0294,
+      "multi_column__clinical_t_stage__chemotherapy.rq": 3.008,
+      "single_column__age_at_initial_diagnosis.rq": 0.0227,
+      "single_column__bespoke_q2_cancer_spread.rq": 0.1281,
+      "single_column__biological_sex.rq": 0.0627,
+      "single_column__chemotherapy.rq": 0.2009,
+      "single_column__clinical_n_stage.rq": 0.0699,
+      "single_column__clinical_t_stage.rq": 0.0724,
+      "single_column__comorb_dm.rq": 0.1001,
+      "single_column__comorb_mi.rq": 0.1747,
+      "single_column__educational_level.rq": 0.0906,
+      "single_column__eortc_qlq_aya_q1.rq": 0.0593,
+      "single_column__gender.rq": 0.0649,
+      "single_column__radiotherapy.rq": 0.1886,
+      "single_column__tumour_topography_or_location_icd_10.rq": 0.024
+     },
+     "app_cpu_s": 2.607,
+     "store_cpu_s": 127.01,
+     "store_memory_mb": 2780.6,
+     "statements": 21402
+    },
+    "invariants": {
+     "statements": 21402
+    },
+    "errors": [],
+    "steps": [
+     {
+      "name": "upload patients",
+      "seconds": 0.709,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0582,
+      "status": 200
+     },
+     {
+      "name": "annotate after patients",
+      "seconds": 2.0628,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 15 variables across 1 databases"
+      }
+     },
+     {
+      "name": "upload followup_2",
+      "seconds": 1.5348,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_2",
+      "seconds": 5.0511,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.0578,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_2",
+      "seconds": 17.3151,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 30 variables across 2 databases"
+      }
+     },
+     {
+      "name": "upload followup_3",
+      "seconds": 3.8036,
+      "status": 302,
+      "detail": {
+       "location": "/describe"
+      }
+     },
+     {
+      "name": "link followup_3",
+      "seconds": 5.0555,
+      "status": null
+     },
+     {
+      "name": "load map",
+      "seconds": 0.058,
+      "status": 200
+     },
+     {
+      "name": "annotate after followup_3",
+      "seconds": 91.3343,
+      "status": 200,
+      "detail": {
+       "message": "Annotated 45 variables across 3 databases"
+      }
+     },
+     {
+      "name": "query multi_column__biological_sex__age_at_initial_diagnosis.rq",
+      "seconds": 1.0294,
+      "status": 200
+     },
+     {
+      "name": "query multi_column__clinical_t_stage__chemotherapy.rq",
+      "seconds": 3.008,
+      "status": 200
+     },
+     {
+      "name": "query single_column__age_at_initial_diagnosis.rq",
+      "seconds": 0.0227,
+      "status": 200
+     },
+     {
+      "name": "query single_column__bespoke_q2_cancer_spread.rq",
+      "seconds": 0.1281,
+      "status": 200
+     },
+     {
+      "name": "query single_column__biological_sex.rq",
+      "seconds": 0.0627,
+      "status": 200
+     },
+     {
+      "name": "query single_column__chemotherapy.rq",
+      "seconds": 0.2009,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_n_stage.rq",
+      "seconds": 0.0699,
+      "status": 200
+     },
+     {
+      "name": "query single_column__clinical_t_stage.rq",
+      "seconds": 0.0724,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_dm.rq",
+      "seconds": 0.1001,
+      "status": 200
+     },
+     {
+      "name": "query single_column__comorb_mi.rq",
+      "seconds": 0.1747,
+      "status": 200
+     },
+     {
+      "name": "query single_column__educational_level.rq",
+      "seconds": 0.0906,
+      "status": 200
+     },
+     {
+      "name": "query single_column__eortc_qlq_aya_q1.rq",
+      "seconds": 0.0593,
+      "status": 200
+     },
+     {
+      "name": "query single_column__gender.rq",
+      "seconds": 0.0649,
+      "status": 200
+     },
+     {
+      "name": "query single_column__radiotherapy.rq",
+      "seconds": 0.1886,
+      "status": 200
+     },
+     {
+      "name": "query single_column__tumour_topography_or_location_icd_10.rq",
+      "seconds": 0.024,
+      "status": 200
+     }
+    ]
+   }
+  }
+ ],
+ "comparisons": [
+  {
+   "scenario": "repeated-intake/annotate-new",
+   "label": "Conversion",
+   "unit": "s",
+   "metric": "conversion_s",
+   "pairs": 4,
+   "baseline": 4.700200000000001,
+   "candidate": 4.9773,
+   "ratio": 1.0603968782828392,
+   "low": 1.0213689223813653,
+   "high": 1.100916147762071,
+   "verdict": "no flag",
+   "note": "",
+   "baseline_spread": 0.023330853133252272,
+   "candidate_spread": 0.012233510854655868
+  },
+  {
+   "scenario": "repeated-intake/annotate-new",
+   "label": "Annotation",
+   "unit": "s",
+   "metric": "annotation_s",
+   "pairs": 4,
+   "baseline": 27.6983,
+   "candidate": 29.4558,
+   "ratio": 1.0522570747526534,
+   "low": 1.0213504176861317,
+   "high": 1.0840989852194645,
+   "verdict": "no flag",
+   "note": "",
+   "baseline_spread": 0.036138438496991054,
+   "candidate_spread": 0.025839775051922573
+  },
+  {
+   "scenario": "repeated-intake/annotate-new",
+   "label": "Read queries",
+   "unit": "s",
+   "metric": "queries_s",
+   "pairs": 4,
+   "baseline": 3.315,
+   "candidate": 3.21685,
+   "ratio": 0.9762825999673103,
+   "low": 0.8958062140468972,
+   "high": 1.06398872887148,
+   "verdict": "no flag",
+   "note": "",
+   "baseline_spread": 0.033841471373409364,
+   "candidate_spread": 0.061240995469735895
+  },
+  {
+   "scenario": "repeated-intake/annotate-new",
+   "label": "Flyover's peak memory",
+   "unit": "MB",
+   "metric": "app_peak_memory_mb",
+   "pairs": 4,
+   "baseline": 133.14999999999998,
+   "candidate": 133.9,
+   "ratio": 1.005631141911626,
+   "low": 1.000335562498732,
+   "high": 1.0109547550787616,
+   "verdict": "no flag",
+   "note": "",
+   "baseline_spread": 0.0018772292096864884,
+   "candidate_spread": 0.0022296649700913732
+  },
+  {
+   "scenario": "repeated-intake/annotate-all",
+   "label": "Conversion",
+   "unit": "s",
+   "metric": "conversion_s",
+   "pairs": 4,
+   "baseline": 6.0119,
+   "candidate": 6.4357500000000005,
+   "ratio": 1.0684131112003317,
+   "low": 1.021000226792767,
+   "high": 1.1180277400824365,
+   "verdict": "no flag",
+   "note": "",
+   "baseline_spread": 0.034329093472233056,
+   "candidate_spread": 0.005796559438585752
+  },
+  {
+   "scenario": "repeated-intake/annotate-all",
+   "label": "Annotation",
+   "unit": "s",
+   "metric": "annotation_s",
+   "pairs": 4,
+   "baseline": 109.44755,
+   "candidate": 120.98855,
+   "ratio": 1.1063111195538664,
+   "low": 1.066174373534401,
+   "high": 1.1479588364060773,
+   "verdict": "no flag",
+   "note": "",
+   "baseline_spread": 0.011484702282420413,
+   "candidate_spread": 0.02687133975602798
+  },
+  {
+   "scenario": "repeated-intake/annotate-all",
+   "label": "Read queries",
+   "unit": "s",
+   "metric": "queries_s",
+   "pairs": 4,
+   "baseline": 5.269,
+   "candidate": 5.0446,
+   "ratio": 0.9711452985286433,
+   "low": 0.8735046693321751,
+   "high": 1.0797002282487378,
+   "verdict": "no flag",
+   "note": "",
+   "baseline_spread": 0.03831464475451975,
+   "candidate_spread": 0.032946570960786944
+  },
+  {
+   "scenario": "repeated-intake/annotate-all",
+   "label": "Flyover's peak memory",
+   "unit": "MB",
+   "metric": "app_peak_memory_mb",
+   "pairs": 4,
+   "baseline": 133.5,
+   "candidate": 133.65,
+   "ratio": 1.0001817373626185,
+   "low": 0.9917630831372785,
+   "high": 1.0086718539565132,
+   "verdict": "no flag",
+   "note": "",
+   "baseline_spread": 0.0016606296817886811,
+   "candidate_spread": 0.0041690485681991525
+  }
+ ],
+ "errors": {
+  "baseline": [],
+  "candidate": []
+ },
+ "logs": {},
+ "outcome": "ok",
+ "duration_s": 1663.1
+}
